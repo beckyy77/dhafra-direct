@@ -63,7 +63,7 @@ export default function CreateShop() {
       <Section title={`🎉 ${t('createdTitle')}`} intro={t('createdBody')}>
         <StallCard shop={created} />
         <div className="mt-6 flex flex-wrap gap-2">
-          <a href={`#/shop/${created.id}`} className="btn-gold">{t('viewShop')} →</a>
+          <a href={`#/shop/${created.id}`} className="btn-gold">{t('viewShop')} <span className="inline-block rtl:-scale-x-100" aria-hidden>→</span></a>
           <a href="#/directory" className="btn-ghost">{t('navDirectory')}</a>
         </div>
       </Section>
@@ -106,7 +106,7 @@ export default function CreateShop() {
             {products.map((p, i) => (
               <div key={i} className="grid grid-cols-[88px_1fr] gap-3 rounded-2xl bg-sand-50 p-3 ring-1 ring-sand-200">
                 <div className="space-y-1">
-                  <img src={p.image ?? samplePhoto(category, i)} alt="" className="aspect-square w-full rounded-xl object-cover" />
+                  <img src={p.image ?? samplePhoto(category, i, `${p.nameEn} ${p.nameAr}`)} alt="" className="aspect-square w-full rounded-xl object-cover" />
                   <label className="block cursor-pointer text-center text-[11px] font-semibold text-terracotta">
                     {t('fUpload')}
                     <input type="file" accept="image/*" className="sr-only" onChange={async (e) => {

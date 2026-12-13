@@ -92,7 +92,7 @@ export default function Planner() {
                     <div className="mt-3 border-t border-sand-200 pt-3">
                       <p className="label">{t('localHosts')}</p>
                       {hosts.length === 0 ? (
-                        <p className="text-sm text-navy/60">{t('noHosts')} <a href="#/create" className="font-semibold text-terracotta">{t('becomeHost')} →</a></p>
+                        <p className="text-sm text-navy/60">{t('noHosts')} <a href="#/create" className="font-semibold text-terracotta">{t('becomeHost')} <span className="inline-block rtl:-scale-x-100" aria-hidden>→</span></a></p>
                       ) : (
                         <ul className="space-y-2">
                           {hosts.map((h) => {
@@ -103,7 +103,7 @@ export default function Planner() {
                                 <img src={productImage(h, item, 0)} alt="" className="h-12 w-12 shrink-0 rounded-lg object-cover" />
                                 <a href={`#/shop/${h.id}`} className="min-w-0 flex-1">
                                   <p className="line-clamp-2 text-sm font-semibold leading-snug">{pick(h.nameEn, h.nameAr)}</p>
-                                  <p className="line-clamp-1 text-xs text-navy/60">{TOWN_LABEL[h.town][lang]} · {aed(item.price)}</p>
+                                  <p className="text-xs text-navy/60">{TOWN_LABEL[h.town][lang]} · {aed(item.price)}</p>
                                   {h.demo && <div className="mt-0.5"><DemoBadge /></div>}
                                 </a>
                                 <a href={waLink(h.whatsapp, msg)} target="_blank" rel="noopener" className="btn-wa shrink-0 px-3 py-2 text-xs">

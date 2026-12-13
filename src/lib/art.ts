@@ -15,9 +15,27 @@ const POOL: Record<Category, string[]> = {
   guides: ['desert-moreeb', 'desert-stars', 'desert-liwa-sunset', 'coast-mangrove-kayak'],
 }
 
-/** Sample photo for a product slot: same category + slot always gives the same photo. */
-export function samplePhoto(cat: Category, slot = 0): string {
-  const pool = POOL[cat]
+// A product name can say more than the shop category ("Sidr honey" sold by a date farm).
+const KEYWORDS: [RegExp, string[]][] = [
+  [/honey|comb|sidr|samar|عسل|سدر|سمر/i, ['honey-jars', 'honey-dripping', 'honey-comb']],
+  [/spice|bezar|loomi|lime|بهار|بزار|لومي/i, ['spice-souq', 'spice-loomi', 'spice-dried-lime']],
+  [/karak|tea|coffee|gahwa|كرك|شاي|قهوة/i, ['kitchen-karak']],
+  [/luqaim|لقيمات/i, ['kitchen-luqaimat']],
+  [/machboos|kabsa|majboos|rice|مكبوس|كبسة|مجبوس/i, ['kitchen-machboos']],
+  [/balaleet|بلاليط/i, ['kitchen-balaleet', 'kitchen-balaleet-tray']],
+  [/date|ruttab|rutab|khalas|tamr|تمر|رطب|خلاص/i, ['dates-khalas', 'dates-bowl', 'dates-stuffed']],
+  [/sadu|talli|weav|embroider|سدو|تلي|نسيج/i, ['crafts-sadu-textile', 'crafts-sadu-majlis']],
+  [/basket|khoos|palm.?frond|خوص|سلة|سعف/i, ['crafts-woven-basket', 'crafts-palm-basket']],
+  [/pearl|لؤلؤ/i, ['crafts-pearl-oyster']],
+  [/kayak|paddle|mangrove|beach|كاياك|تجديف|قرم|شاطئ/i, ['coast-mangrove-kayak', 'coast-kayak-dawn']],
+  [/star|night|نجوم|ليل/i, ['desert-stars']],
+  [/dune|desert|sunrise|sunset|camp|كثبان|صحراء|شروق|غروب/i, ['desert-moreeb', 'desert-liwa-sunset', 'desert-liwa-dune']],
+]
+
+/** Sample photo for a product slot: matched from the product name, else from the shop category.
+ *  Deterministic, so the Sell form preview, the shop page and shared links all show the same photo. */
+export function samplePhoto(cat: Category, slot = 0, name = ''): string {
+  const pool = KEYWORDS.find(([re]) => re.test(name))?.[1] ?? POOL[cat]
   return PHOTOS[pool[Math.abs(slot) % pool.length]]
 }
 

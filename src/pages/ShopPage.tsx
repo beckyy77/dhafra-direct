@@ -46,7 +46,7 @@ function ShopView({ shop, imported }: { shop: Shop; imported: boolean }) {
 
   return (
     <div className="mx-auto max-w-5xl px-4 pb-32 pt-4 sm:pb-12">
-      <a href="#/directory" className="text-sm font-semibold text-navy/60 hover:text-terracotta">← {t('backToDirectory')}</a>
+      <a href="#/directory" className="text-sm font-semibold text-navy/60 hover:text-terracotta"><span className="inline-block rtl:-scale-x-100" aria-hidden>←</span> {t('backToDirectory')}</a>
       {imported && <p className="mt-3 rounded-xl bg-palm/10 p-3 text-sm font-medium text-palm">{t('sharedImported')}</p>}
 
       <header className="mt-4 overflow-hidden rounded-3xl bg-navy text-white">

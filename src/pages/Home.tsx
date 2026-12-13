@@ -44,7 +44,7 @@ export default function Home() {
       <section className="mx-auto max-w-5xl px-4">
         <div className="flex items-end justify-between">
           <h2 className="text-xl font-extrabold">{t('dirTitle')}</h2>
-          <a href="#/directory" className="text-sm font-semibold text-terracotta">{t('heroBrowse')} →</a>
+          <a href="#/directory" className="text-sm font-semibold text-terracotta">{t('heroBrowse')} <span className="inline-block rtl:-scale-x-100" aria-hidden>→</span></a>
         </div>
         <ul className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {shops.slice(0, 8).map((s) => (

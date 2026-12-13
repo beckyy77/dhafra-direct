@@ -6,7 +6,7 @@ import { PLACES, TOWN_PLACE, mapsUrl } from '../data/places'
 
 /** Uploaded photo, else the bundled photo chosen for a demo product, else the category sample for that slot. */
 export function productImage(shop: Shop, product: Product, index: number) {
-  return product.image ?? (product.photo && PHOTOS[product.photo]) ?? samplePhoto(shop.category, index)
+  return product.image ?? (product.photo && PHOTOS[product.photo]) ?? samplePhoto(shop.category, index, `${product.nameEn} ${product.nameAr}`)
 }
 
 export function DemoBadge() {
