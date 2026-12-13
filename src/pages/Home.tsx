@@ -13,7 +13,7 @@ export default function Home() {
   return (
     <>
       <section className="relative overflow-hidden bg-navy text-white">
-        <svg className="absolute inset-x-0 bottom-0 h-28 w-full text-gold/25" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden>
+        <svg className="absolute inset-x-0 bottom-0 h-28 w-full text-gold/60" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden>
           <path d="M0 40 C60 10 120 15 190 35 S320 55 400 25 V60 H0Z" fill="currentColor" />
           <path d="M0 52 C90 35 180 42 260 50 S360 54 400 46 V60 H0Z" fill="#C8643B" opacity=".45" />
         </svg>
