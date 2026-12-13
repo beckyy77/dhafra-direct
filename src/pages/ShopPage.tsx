@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { StallCard } from '../components/StallCard'
-import { CategoryTag, DemoBadge, WhatsAppIcon, productImage } from '../components/ui'
+import { CategoryTag, DemoBadge, TownMapLink, WhatsAppIcon, productImage } from '../components/ui'
 import { useI18n } from '../lib/i18n'
 import { go } from '../lib/router'
 import { decodeShop, deleteShop, getShop, saveShop, toggleFav, useStore } from '../lib/store'
@@ -58,7 +58,7 @@ function ShopView({ shop, imported }: { shop: Shop; imported: boolean }) {
           </div>
           <h1 className="mt-2 text-2xl font-extrabold sm:text-3xl">{name}</h1>
           {shop.nameEn && shop.nameAr && <p className="text-white/70">{pick(shop.nameAr, shop.nameEn)}</p>}
-          <div className="mt-1 [&_*]:text-white/70"><CategoryTag shop={shop} /></div>
+          <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1"><span className="[&_*]:text-white/70"><CategoryTag shop={shop} /></span><TownMapLink town={shop.town} className="text-gold" /></div>
           <div className="mt-4 flex flex-wrap gap-2">
             <button type="button" onClick={() => toggleFav(shop.id)} aria-pressed={isFav}
               className={`btn ${isFav ? 'bg-terracotta text-white' : 'bg-white/10 text-white ring-1 ring-white/30'}`}>

@@ -5,6 +5,8 @@ import { TOWN_LABEL, useI18n, type TKey } from '../lib/i18n'
 import { useStore } from '../lib/store'
 import type { Shop } from '../lib/types'
 import { aed, waLink } from '../lib/whatsapp'
+import { PHOTOS } from '../lib/art'
+import { PLACES, mapsUrl } from '../data/places'
 
 const VIBES: { k: Vibe; label: TKey; icon: string }[] = [
   { k: 'desert', label: 'vDesert', icon: '🏜️' },
@@ -77,10 +79,16 @@ export default function Planner() {
               return (
                 <li key={stop.time + stop.titleEn} className="relative">
                   <span className="absolute -start-[34px] top-3 grid h-7 w-7 place-items-center rounded-full bg-white text-sm ring-2 ring-gold">{stop.icon}</span>
-                  <div className="card p-4">
+                  <div className="card overflow-hidden">
+                    {stop.photo && <img src={PHOTOS[stop.photo]} alt="" loading="lazy" className="aspect-[21/9] w-full bg-sand-100 object-cover" />}
+                    <div className="p-4">
                     <p className="text-xs font-bold tabular-nums text-terracotta" dir="ltr">{stop.time}</p>
                     <h3 className="font-bold">{pick(stop.titleEn, stop.titleAr)}</h3>
                     <p className="mt-1 text-sm text-navy/70">{pick(stop.descEn, stop.descAr)}</p>
+                    <a href={mapsUrl(PLACES[stop.place])} target="_blank" rel="noopener"
+                      className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-sand-100 px-3 py-1.5 text-xs font-semibold text-navy ring-1 ring-sand-200 hover:ring-gold">
+                      📍 {pick(PLACES[stop.place].en, PLACES[stop.place].ar)} · <span className="text-terracotta">{t('openMaps')}</span>
+                    </a>
                     <div className="mt-3 border-t border-sand-200 pt-3">
                       <p className="label">{t('localHosts')}</p>
                       {hosts.length === 0 ? (
@@ -106,6 +114,7 @@ export default function Planner() {
                           })}
                         </ul>
                       )}
+                    </div>
                     </div>
                   </div>
                 </li>

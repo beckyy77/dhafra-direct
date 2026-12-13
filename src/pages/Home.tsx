@@ -1,6 +1,6 @@
 import { useI18n } from '../lib/i18n'
 import { useStore } from '../lib/store'
-import { CategoryTag, DemoBadge, productImage } from '../components/ui'
+import { CategoryTag, DemoPill, productImage } from '../components/ui'
 
 export default function Home() {
   const { t, pick } = useI18n()
@@ -46,20 +46,22 @@ export default function Home() {
           <h2 className="text-xl font-extrabold">{t('dirTitle')}</h2>
           <a href="#/directory" className="text-sm font-semibold text-terracotta">{t('heroBrowse')} →</a>
         </div>
-        <div className="-mx-4 mt-4 flex snap-x gap-4 overflow-x-auto px-4 pb-2">
+        <ul className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {shops.slice(0, 8).map((s) => (
-            <a key={s.id} href={`#/shop/${s.id}`} className="card w-60 shrink-0 snap-start overflow-hidden">
-              <img src={productImage(s, s.products[0], 0)} alt="" className="aspect-[4/3] w-full object-cover" />
-              <div className="p-3">
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="truncate font-bold">{pick(s.nameEn, s.nameAr)}</h3>
-                  {s.demo && <DemoBadge />}
+            <li key={s.id}>
+              <a href={`#/shop/${s.id}`} className="card block h-full overflow-hidden transition hover:ring-gold">
+                <div className="relative">
+                  <img src={productImage(s, s.products[0], 0)} alt="" loading="lazy" className="aspect-[4/3] w-full bg-sand-100 object-cover" />
+                  {s.demo && <DemoPill />}
                 </div>
-                <CategoryTag shop={s} />
-              </div>
-            </a>
+                <div className="p-3">
+                  <h3 className="text-sm font-bold leading-snug sm:text-base">{pick(s.nameEn, s.nameAr)}</h3>
+                  <CategoryTag shop={s} />
+                </div>
+              </a>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
       <section className="mx-auto grid max-w-5xl gap-4 px-4 py-10 sm:grid-cols-2">

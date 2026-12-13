@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { CategoryTag, Chip, DemoBadge, Section, productImage } from '../components/ui'
+import { CategoryTag, Chip, DemoPill, Section, TownMapLink, productImage } from '../components/ui'
 import { CATEGORY_LABEL, TOWN_LABEL, useI18n } from '../lib/i18n'
 import { toggleFav, useStore } from '../lib/store'
 import { CATEGORIES, TOWNS, type Category, type Town } from '../lib/types'
@@ -28,6 +28,7 @@ export default function Directory() {
 
   return (
     <Section title={t('dirTitle')} intro={t('dirIntro')}>
+      <p className="-mt-3 mb-4 flex gap-2 rounded-xl bg-gold/15 px-3 py-2 text-xs font-medium text-navy/80 ring-1 ring-gold/30"><span aria-hidden>ℹ️</span><span>{t('demoNote')}</span></p>
       <div className="sticky top-[61px] z-20 -mx-4 space-y-3 bg-sand-50/95 px-4 pb-3 pt-1 backdrop-blur">
         <input type="search" className="input bg-white py-3" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('search')} aria-label={t('search')} />
         <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
@@ -53,14 +54,14 @@ export default function Directory() {
             const fav = favs.includes(s.id)
             const min = Math.min(...s.products.map((p) => p.price))
             return (
-              <li key={s.id} className="card relative overflow-hidden">
-                <a href={`#/shop/${s.id}`} className="block">
-                  <img src={productImage(s, s.products[0], 0)} alt="" className="aspect-[16/9] w-full object-cover" />
-                  <div className="space-y-1 p-4">
-                    <div className="flex items-start justify-between gap-2">
-                      <h3 className="font-bold leading-snug">{pick(s.nameEn, s.nameAr)}</h3>
-                      {s.demo && <DemoBadge />}
-                    </div>
+              <li key={s.id} className="card relative flex flex-col overflow-hidden">
+                <a href={`#/shop/${s.id}`} className="block flex-1">
+                  <div className="relative">
+                    <img src={productImage(s, s.products[0], 0)} alt="" loading="lazy" className="aspect-[16/9] w-full bg-sand-100 object-cover" />
+                    {s.demo && <DemoPill />}
+                  </div>
+                  <div className="space-y-1 p-4 pb-2">
+                    <h3 className="font-bold leading-snug">{pick(s.nameEn, s.nameAr)}</h3>
                     <CategoryTag shop={s} />
                     <p className="line-clamp-2 text-sm text-navy/70">{pick(s.storyEn, s.storyAr)}</p>
                     <p className="pt-1 text-xs font-semibold text-navy/60">
@@ -68,8 +69,9 @@ export default function Directory() {
                     </p>
                   </div>
                 </a>
+                <div className="px-4 pb-4"><TownMapLink town={s.town} /></div>
                 <button type="button" onClick={() => toggleFav(s.id)} aria-pressed={fav} aria-label={fav ? t('favourited') : t('favourite')}
-                  className={`absolute end-3 top-3 grid h-9 w-9 place-items-center rounded-full text-lg shadow ${fav ? 'bg-terracotta text-white' : 'bg-white/90 text-navy'}`}>
+                  className={`absolute start-3 top-3 grid h-9 w-9 place-items-center rounded-full text-lg shadow ${fav ? 'bg-terracotta text-white' : 'bg-white/90 text-navy'}`}>
                   {fav ? '♥' : '♡'}
                 </button>
               </li>

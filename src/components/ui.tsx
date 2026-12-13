@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react'
 import { PHOTOS, samplePhoto } from '../lib/art'
 import { CATEGORY_LABEL, TOWN_LABEL, useI18n } from '../lib/i18n'
-import type { Product, Shop } from '../lib/types'
+import type { Product, Shop, Town } from '../lib/types'
+import { PLACES, TOWN_PLACE, mapsUrl } from '../data/places'
 
 /** Uploaded photo, else the bundled photo chosen for a demo product, else the category sample for that slot. */
 export function productImage(shop: Shop, product: Product, index: number) {
@@ -11,6 +12,28 @@ export function productImage(shop: Shop, product: Product, index: number) {
 export function DemoBadge() {
   const { t } = useI18n()
   return <span className="rounded-full bg-sand-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-navy/60 ring-1 ring-sand-200">{t('demoBadge')}</span>
+}
+
+/** Small "Demo" pill that sits on the top corner of a card photo, so the name below is never squeezed. */
+export function DemoPill() {
+  const { t } = useI18n()
+  return (
+    <span className="absolute end-2 top-2 rounded-full bg-white/85 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-navy/70 shadow-sm backdrop-blur" title={t('demoBadge')}>
+      {t('demoPill')}
+    </span>
+  )
+}
+
+/** "Open in Google Maps" link for a shop's town. */
+export function TownMapLink({ town, className = '' }: { town: Town; className?: string }) {
+  const { t, pick } = useI18n()
+  const place = PLACES[TOWN_PLACE[town]]
+  return (
+    <a href={mapsUrl(place)} target="_blank" rel="noopener" className={`inline-flex items-center gap-1 text-xs font-semibold hover:underline ${className.includes('text-') ? className : `text-terracotta ${className}`}`}
+      aria-label={`${t('openMaps')}: ${pick(place.en, place.ar)}`}>
+      📍 {t('openMaps')}
+    </a>
+  )
 }
 
 export function CategoryTag({ shop }: { shop: Shop }) {
