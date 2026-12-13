@@ -1,12 +1,11 @@
 import type { ReactNode } from 'react'
-import { sampleArt } from '../lib/art'
+import { PHOTOS, samplePhoto } from '../lib/art'
 import { CATEGORY_LABEL, TOWN_LABEL, useI18n } from '../lib/i18n'
 import type { Product, Shop } from '../lib/types'
 
-const hash = (s: string) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 0)
-
+/** Uploaded photo, else the bundled photo chosen for a demo product, else the category sample for that slot. */
 export function productImage(shop: Shop, product: Product, index: number) {
-  return product.image ?? sampleArt(shop.category, hash(shop.id) + index)
+  return product.image ?? (product.photo && PHOTOS[product.photo]) ?? samplePhoto(shop.category, index)
 }
 
 export function DemoBadge() {

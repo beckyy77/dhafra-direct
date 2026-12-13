@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { StallCard } from '../components/StallCard'
 import { Section } from '../components/ui'
-import { resizeImage, sampleArt } from '../lib/art'
+import { resizeImage, samplePhoto } from '../lib/art'
 import { CATEGORY_LABEL, TOWN_LABEL, useI18n } from '../lib/i18n'
 import { newId, saveShop } from '../lib/store'
 import { CATEGORIES, TOWNS, type Category, type Shop, type Town } from '../lib/types'
@@ -106,7 +106,7 @@ export default function CreateShop() {
             {products.map((p, i) => (
               <div key={i} className="grid grid-cols-[88px_1fr] gap-3 rounded-2xl bg-sand-50 p-3 ring-1 ring-sand-200">
                 <div className="space-y-1">
-                  <img src={p.image ?? sampleArt(category, i)} alt="" className="aspect-square w-full rounded-xl object-cover" />
+                  <img src={p.image ?? samplePhoto(category, i)} alt="" className="aspect-square w-full rounded-xl object-cover" />
                   <label className="block cursor-pointer text-center text-[11px] font-semibold text-terracotta">
                     {t('fUpload')}
                     <input type="file" accept="image/*" className="sr-only" onChange={async (e) => {

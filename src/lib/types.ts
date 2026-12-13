@@ -9,6 +9,8 @@ export interface Product {
   price: number
   /** Uploaded photo as a small JPEG data URL. Missing = built-in sample art. */
   image?: string
+  /** Name of a bundled photo in src/assets/photos (used by demo sellers). */
+  photo?: string
 }
 
 export interface Shop {
