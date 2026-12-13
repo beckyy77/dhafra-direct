@@ -5,6 +5,7 @@ import Home from './pages/Home'
 import CreateShop from './pages/CreateShop'
 import ShopPage from './pages/ShopPage'
 import Directory from './pages/Directory'
+import Planner from './pages/Planner'
 
 function Routes() {
   const [page = '', ...rest] = useRoute()
@@ -12,6 +13,7 @@ function Routes() {
   switch (page) {
     case 'create': view = <CreateShop />; break
     case 'directory': view = <Directory />; break
+    case 'plan': view = <Planner />; break
     case 'shop': view = <ShopPage key={rest[0]} id={rest[0]} />; break
     case 's': view = <ShopPage key={rest[0]} data={rest[0]} />; break
     default: view = <Home />

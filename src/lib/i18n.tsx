@@ -60,6 +60,7 @@ const en = {
   day: 'Day {n}', localHosts: 'Local hosts at this stop', book: 'Book / order', noHosts: 'No local host here yet. Be the first!',
   becomeHost: 'Sell here',
   summerTip: 'Visiting May–September? Do outdoor stops before 9am and after 5pm, and carry plenty of water.',
+  supportsHosts: 'This trip supports {n} local Al Dhafra hosts.',
   bookGreeting: 'Hello {shop}! I am planning an Al Dhafra trip ({plan}) and would like to book/order:',
   // impact
   impactTitle: 'Why it works',
@@ -143,6 +144,7 @@ const ar: Dict = {
   day: 'اليوم {n}', localHosts: 'مضيفون محليون في هذه المحطة', book: 'احجز / اطلب', noHosts: 'لا يوجد مضيف محلي هنا بعد. كن الأول!',
   becomeHost: 'بِع هنا',
   summerTip: 'تزور بين مايو وسبتمبر؟ اجعل الأنشطة الخارجية قبل 9 صباحًا وبعد 5 مساءً، واحمل الكثير من الماء.',
+  supportsHosts: 'هذه الرحلة تدعم {n} من المضيفين المحليين في الظفرة.',
   bookGreeting: 'مرحبًا {shop}! أخطط لرحلة إلى الظفرة ({plan}) وأود أن أحجز/أطلب:',
   impactTitle: 'لماذا ينجح',
   impactIntro: 'معظم إنفاق المهرجان يغادر مع الزوار. ظفرة دايركت يحوّل البيعة الواحدة إلى زبون متكرر، بلا تثبيت ولا تكلفة.',
