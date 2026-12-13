@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  --color-sand-50: #fdfaf4;
+  --color-sand-100: #f8f1e4;
+  --color-sand-200: #efe2c8;
+  --color-sand-300: #e3cfa6;
+  --color-navy: #0f224a;
+  --color-navy-700: #1c3366;
+  --color-gold: #d9a441;
+  --color-gold-600: #b9852a;
+  --color-terracotta: #c8643b;
+  --color-terracotta-600: #a94f2b;
+  --color-palm: #3f7a5a;
+  --font-sans: "Inter", "Noto Kufi Arabic", system-ui, sans-serif;
+  --font-arabic: "Noto Kufi Arabic", "Inter", system-ui, sans-serif;
+}
+
+html { -webkit-tap-highlight-color: transparent; }
+body { @apply bg-sand-50 text-navy antialiased; }
+html[lang="ar"] body { font-family: var(--font-arabic); }
+
+@utility card { @apply rounded-2xl bg-white shadow-[0_1px_2px_rgba(15,34,74,.06),0_8px_24px_-12px_rgba(15,34,74,.18)] ring-1 ring-sand-200; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition active:scale-[.98] disabled:opacity-50; }
+@utility btn-primary { @apply btn bg-navy text-white hover:bg-navy-700; }
+@utility btn-gold { @apply btn bg-gold text-navy hover:bg-gold-600 hover:text-white; }
+@utility btn-wa { @apply btn bg-[#1f9d55] text-white hover:bg-[#178246]; }
+@utility btn-ghost { @apply btn bg-sand-100 text-navy ring-1 ring-sand-200 hover:bg-sand-200; }
+@utility input { @apply w-full rounded-xl border-0 bg-sand-50 px-3 py-2.5 text-sm text-navy ring-1 ring-sand-200 placeholder:text-navy/40 focus:outline-none focus:ring-2 focus:ring-gold; }
+@utility label { @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-navy/60; }
+@utility chip { @apply inline-flex items-center rounded-full px-3 py-1.5 text-xs font-semibold ring-1 transition; }
