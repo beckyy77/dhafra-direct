@@ -7,27 +7,29 @@ export const PHOTOS: Record<string, string> = Object.fromEntries(
   Object.entries(FILES).map(([path, url]) => [path.split('/').pop()!.replace('.jpg', ''), url]),
 )
 
+// The first photo of each list is deliberately NOT a demo seller's cover photo,
+// so a newly created shop never looks like a copy of the demo shop beside it.
 const POOL: Record<Category, string[]> = {
-  dates: ['dates-khalas', 'dates-bowl', 'dates-stuffed', 'dates-liwa-festival'],
-  honey: ['honey-jars', 'honey-comb', 'honey-dripping', 'spice-souq'],
-  kitchen: ['kitchen-luqaimat', 'kitchen-machboos', 'kitchen-balaleet', 'kitchen-karak'],
-  crafts: ['crafts-sadu-majlis', 'crafts-sadu-textile', 'crafts-woven-basket', 'crafts-palm-basket'],
+  dates: ['dates-bowl', 'dates-stuffed', 'dates-liwa-festival', 'dates-khalas'],
+  honey: ['honey-dripping', 'honey-comb', 'honey-jars', 'spice-souq'],
+  kitchen: ['kitchen-machboos', 'kitchen-balaleet', 'kitchen-karak', 'kitchen-luqaimat'],
+  crafts: ['crafts-sadu-majlis', 'crafts-woven-basket', 'crafts-palm-basket', 'crafts-sadu-textile'],
   guides: ['desert-moreeb', 'desert-stars', 'desert-liwa-sunset', 'coast-mangrove-kayak'],
 }
 
 // A product name can say more than the shop category ("Sidr honey" sold by a date farm).
 const KEYWORDS: [RegExp, string[]][] = [
-  [/honey|comb|sidr|samar|عسل|سدر|سمر/i, ['honey-jars', 'honey-dripping', 'honey-comb']],
-  [/spice|bezar|loomi|lime|بهار|بزار|لومي/i, ['spice-souq', 'spice-loomi', 'spice-dried-lime']],
+  [/honey|comb|sidr|samar|عسل|سدر|سمر/i, ['honey-dripping', 'honey-comb', 'honey-jars']],
+  [/spice|bezar|loomi|lime|بهار|بزار|لومي/i, ['spice-loomi', 'spice-dried-lime', 'spice-souq']],
   [/karak|tea|coffee|gahwa|كرك|شاي|قهوة/i, ['kitchen-karak']],
   [/luqaim|لقيمات/i, ['kitchen-luqaimat']],
   [/machboos|kabsa|majboos|rice|مكبوس|كبسة|مجبوس/i, ['kitchen-machboos']],
   [/balaleet|بلاليط/i, ['kitchen-balaleet', 'kitchen-balaleet-tray']],
-  [/date|ruttab|rutab|khalas|tamr|تمر|رطب|خلاص/i, ['dates-khalas', 'dates-bowl', 'dates-stuffed']],
-  [/sadu|talli|weav|embroider|سدو|تلي|نسيج/i, ['crafts-sadu-textile', 'crafts-sadu-majlis']],
+  [/date|ruttab|rutab|khalas|tamr|تمر|رطب|خلاص/i, ['dates-bowl', 'dates-stuffed', 'dates-khalas']],
+  [/sadu|talli|weav|embroider|سدو|تلي|نسيج/i, ['crafts-sadu-majlis', 'crafts-sadu-textile']],
   [/basket|khoos|palm.?frond|خوص|سلة|سعف/i, ['crafts-woven-basket', 'crafts-palm-basket']],
   [/pearl|لؤلؤ/i, ['crafts-pearl-oyster']],
-  [/kayak|paddle|mangrove|beach|كاياك|تجديف|قرم|شاطئ/i, ['coast-mangrove-kayak', 'coast-kayak-dawn']],
+  [/kayak|paddle|mangrove|beach|كاياك|تجديف|قرم|شاطئ/i, ['coast-kayak-dawn', 'coast-mangrove-kayak']],
   [/star|night|نجوم|ليل/i, ['desert-stars']],
   [/dune|desert|sunrise|sunset|camp|كثبان|صحراء|شروق|غروب/i, ['desert-moreeb', 'desert-liwa-sunset', 'desert-liwa-dune']],
 ]
