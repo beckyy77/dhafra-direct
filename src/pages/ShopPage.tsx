@@ -48,6 +48,7 @@ function ShopView({ shop, imported }: { shop: Shop; imported: boolean }) {
     <div className="mx-auto max-w-5xl px-4 pb-32 pt-4 sm:pb-12">
       <a href="#/directory" className="text-sm font-semibold text-navy/60 hover:text-terracotta"><span className="inline-block rtl:-scale-x-100" aria-hidden>←</span> {t('backToDirectory')}</a>
       {imported && <p className="mt-3 rounded-xl bg-palm/10 p-3 text-sm font-medium text-palm">{t('sharedImported')}</p>}
+      {isMine && <p className="mt-3 rounded-xl bg-gold/15 p-3 text-sm font-medium text-navy">{t('sellerView')} <bdi dir="ltr" className="whitespace-nowrap font-bold">{formatUaeMobile(shop.whatsapp)}</bdi></p>}
 
       <header className="mt-4 overflow-hidden rounded-3xl bg-navy text-white">
         <img src={productImage(shop, shop.products[0], 0)} alt="" className="h-40 w-full object-cover opacity-80 sm:h-56" />
