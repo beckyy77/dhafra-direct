@@ -15,10 +15,23 @@ Works on any phone browser. No install, no account. Tap **العربية** for A
 ## Test it in 60 seconds
 
 1. Open the live demo on your phone and tap **Sell**.
-2. Tap **✨ Fill with an example**, then **Create my mini-shop & QR**. Your shop is live.
+2. Tap **✨ Fill with an example**, then **Create my mini-shop & QR**. Your shop is ready, saved on this phone and shareable by link or QR.
 3. Tap **⬇ Download PNG** to get the printable stall card, or scan its QR with another phone. The shop opens there too.
 4. Tap **Open mini-shop**, add a few items with **+**, and tap **Order via WhatsApp**. WhatsApp opens with the order and the AED total already written.
 5. Tap **Directory**: your shop is at the top, with no Demo badge. Then tap **Plan** to see it offered as a local host.
+
+## User testing (Milestone 3)
+
+Two real people outside the project tested the live demo on their own phones:
+
+1. **Fashion designer** (potential seller, non-technical). Created a home-kitchen shop with guidance and placed an order; it arrived on the seller's WhatsApp with the correct items and total (AED 50). *Worked well:* setting up the mini-shop and getting the QR code. *Could improve:* she created the shop and then ordered from it herself, so it was not clear when she was the seller and when the customer.
+2. **Receptionist** (customer, on her own). Opened a seller's shared shop link and ordered 2 x Sidr honey; the order arrived on the seller's WhatsApp with the correct total (AED 240). *Worked well:* the shop was clear, products easy to see, ordering easy, and it shows which shops are real and which are demo. *Could improve:* with only 2 products the shop looks thin for a real shop.
+
+**What changed after testing**
+
+- Roles are now obvious: your own shop shows a "Seller view" note saying orders arrive on your WhatsApp, the Sell form asks for "your own WhatsApp number", and the success screen says the shop is saved on this phone and shared by link or QR.
+- Next: prompt sellers to add more products and photos, and raise the 4-product limit.
+- Next: a shared online directory with seller approval.
 
 ---
 
