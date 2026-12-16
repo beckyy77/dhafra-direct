@@ -30,7 +30,7 @@ Two real people outside the project tested the live demo on their own phones:
 **What changed after testing**
 
 - Roles are now obvious: your own shop shows a "Seller view" note saying orders arrive on your WhatsApp, the Sell form asks for "your own WhatsApp number", and the success screen says the shop is saved on this phone and shared by link or QR.
-- Next: prompt sellers to add more products and photos, and raise the 4-product limit.
+- Done after Milestone 3: sellers can list up to 8 products (was 4), the form suggests listing 4 or more with real photos, and it warns before a shop's QR code gets too dense to scan.
 - Next: a shared online directory with seller approval.
 
 ---
