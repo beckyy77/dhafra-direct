@@ -31,3 +31,6 @@ export interface Shop {
 
 export const CATEGORIES: Category[] = ['dates', 'honey', 'kitchen', 'crafts', 'guides']
 export const TOWNS: Town[] = ['liwa', 'madinat-zayed', 'mirfa', 'ghayathi', 'dalma', 'sila']
+
+/** Most products a shop can list. Kept modest so the share link still fits in a scannable QR code. */
+export const MAX_PRODUCTS = 8

@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import { compressToEncodedURIComponent, decompressFromEncodedURIComponent } from 'lz-string'
 import { SEED_SHOPS } from '../data/seed'
-import { CATEGORIES, TOWNS, type Shop } from './types'
+import { CATEGORIES, MAX_PRODUCTS, TOWNS, type Shop } from './types'
 
 // Zero-backend storage: shops live in localStorage, and a shop can also travel
 // inside its own link (#/s/<compressed data>), so a QR code works on any phone.
@@ -77,7 +77,7 @@ export function decodeShop(data: string): Shop | null {
     return {
       id, nameEn: String(nameEn), nameAr: String(nameAr), category: CATEGORIES[cat], town: TOWNS[town],
       storyEn: String(storyEn ?? ''), storyAr: String(storyAr ?? ''), whatsapp, createdAt: Date.now(),
-      products: (products as unknown[][]).slice(0, 4).map((p, i) => ({ id: `p${i}`, nameEn: String(p[0]), nameAr: String(p[1]), price: Number(p[2]) || 0 })),
+      products: (products as unknown[][]).slice(0, MAX_PRODUCTS).map((p, i) => ({ id: `p${i}`, nameEn: String(p[0]), nameAr: String(p[1]), price: Number(p[2]) || 0 })),
     }
   } catch { return null }
 }

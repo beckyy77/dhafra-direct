@@ -45,7 +45,7 @@ Three connected tools in one app, with no backend, no accounts and no fees:
 
 | # | Feature | Who it helps | What it does |
 |---|---------|--------------|--------------|
-| 1 | **60-Second Mini-Shop & QR Stall Card** | Local sellers | One short form (English and Arabic name, category, town, story, WhatsApp, up to 4 products with AED prices and an uploaded or built-in sample photo). Instantly creates a live bilingual shop page and a printable "Scan to reorder on WhatsApp" stall card with a real QR code, downloadable as PNG. |
+| 1 | **60-Second Mini-Shop & QR Stall Card** | Local sellers | One short form (English and Arabic name, category, town, story, WhatsApp, up to 8 products with AED prices and an uploaded or built-in sample photo). Instantly creates a live bilingual shop page and a printable "Scan to reorder on WhatsApp" stall card with a real QR code, downloadable as PNG. |
 | 2 | **"Beyond Liwa" Directory & WhatsApp Reorder Hub** | Visitors | Search and filter by category and Al Dhafra town, open each seller's town in Google Maps, save favourites, pick items and quantities, and tap **Order via WhatsApp** to send a pre-filled order with the AED total. New mini-shops appear here automatically. |
 | 3 | **Off-Season Weekend Planner** | Visitors and local hosts | Choose 1 or 2 days, a vibe and a group. Get an itinerary built on real Al Dhafra places, each with an **Open in Google Maps** link, with matching local sellers and youth guides at every stop and one-tap WhatsApp booking. |
 | 4 | **Impact & Judge View** | Judges and partners | Who gains and how, the scan-to-reorder journey, and a live **Local Value Kept in Al Dhafra** calculator. |

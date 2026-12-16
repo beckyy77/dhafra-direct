@@ -3,11 +3,13 @@ import { StallCard } from '../components/StallCard'
 import { Section } from '../components/ui'
 import { resizeImage, samplePhoto } from '../lib/art'
 import { CATEGORY_LABEL, TOWN_LABEL, useI18n } from '../lib/i18n'
-import { newId, saveShop } from '../lib/store'
-import { CATEGORIES, TOWNS, type Category, type Shop, type Town } from '../lib/types'
+import { absoluteUrl } from '../lib/router'
+import { newId, saveShop, shopPath } from '../lib/store'
+import { CATEGORIES, TOWNS, type Category, type Shop, type Town, MAX_PRODUCTS } from '../lib/types'
 import { normaliseUaeMobile } from '../lib/whatsapp'
 
 interface Draft { nameEn: string; nameAr: string; price: string; image?: string }
+const QR_SAFE_LENGTH = 900
 const emptyProduct = (): Draft => ({ nameEn: '', nameAr: '', price: '' })
 
 const EXAMPLE = {
@@ -42,17 +44,22 @@ export default function CreateShop() {
     setError('')
   }
 
+  const items = products.filter((p) => (p.nameEn.trim() || p.nameAr.trim()) && Number(p.price) > 0)
+  const buildShop = (wa: string): Shop => ({
+    id: newId(), nameEn: nameEn.trim(), nameAr: nameAr.trim(), category, town, storyEn: storyEn.trim(), storyAr: storyAr.trim(),
+    whatsapp: wa, createdAt: Date.now(),
+    products: items.map((p, i) => ({ id: `p${i}`, nameEn: p.nameEn.trim(), nameAr: p.nameAr.trim(), price: Math.round(Number(p.price) * 100) / 100, image: p.image })),
+  })
+  // The whole shop travels inside its QR link; past ~900 characters the code gets too dense to scan reliably.
+  const qrTooBig = absoluteUrl(shopPath(buildShop('971500000000'))).length > QR_SAFE_LENGTH
+
   const submit = (e: FormEvent) => {
     e.preventDefault()
-    const items = products.filter((p) => (p.nameEn.trim() || p.nameAr.trim()) && Number(p.price) > 0)
     if (!(nameEn.trim() || nameAr.trim()) || !whatsapp.trim() || items.length === 0) return setError(t('errRequired'))
     const wa = normaliseUaeMobile(whatsapp)
     if (!wa) return setError(t('errWhatsapp'))
-    const shop: Shop = {
-      id: newId(), nameEn: nameEn.trim(), nameAr: nameAr.trim(), category, town, storyEn: storyEn.trim(), storyAr: storyAr.trim(),
-      whatsapp: wa, createdAt: Date.now(),
-      products: items.map((p, i) => ({ id: `p${i}`, nameEn: p.nameEn.trim(), nameAr: p.nameAr.trim(), price: Math.round(Number(p.price) * 100) / 100, image: p.image })),
-    }
+    if (qrTooBig) return setError(t('errQrTooBig'))
+    const shop = buildShop(wa)
     saveShop(shop, { mine: true })
     setCreated(shop)
     window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -127,12 +134,14 @@ export default function CreateShop() {
               </div>
             ))}
           </div>
-          {products.length < 4 && (
+          {qrTooBig && <p role="status" className="mt-3 rounded-xl bg-gold/15 p-3 text-sm font-medium text-navy">{t('errQrTooBig')}</p>}
+          {products.length < MAX_PRODUCTS && !qrTooBig && (
             <button type="button" onClick={() => setProducts((ps) => [...ps, emptyProduct()])} className="btn-ghost mt-3">+ {t('addProduct')}</button>
           )}
+          {products.length < 4 && <p className="mt-2 text-xs text-navy/60">💡 {t('productTip')}</p>}
         </fieldset>
 
-        {error && <p role="alert" className="rounded-xl bg-terracotta/10 p-3 text-sm font-semibold text-terracotta-600">{error}</p>}
+        {error && error !== t('errQrTooBig') && <p role="alert" className="rounded-xl bg-terracotta/10 p-3 text-sm font-semibold text-terracotta-600">{error}</p>}
         <button type="submit" className="btn-primary w-full py-3.5 text-base">{t('createSubmit')}</button>
       </form>
     </Section>
