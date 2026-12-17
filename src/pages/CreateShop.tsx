@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { InstallPrompt } from '../components/InstallPrompt'
 import { StallCard } from '../components/StallCard'
 import { Section } from '../components/ui'
 import { resizeImage, samplePhoto } from '../lib/art'
@@ -73,6 +74,7 @@ export default function CreateShop() {
           <a href={`#/shop/${created.id}`} className="btn-gold">{t('viewShop')} <span className="inline-block rtl:-scale-x-100" aria-hidden>→</span></a>
           <a href="#/directory" className="btn-ghost">{t('navDirectory')}</a>
         </div>
+        <InstallPrompt />
       </Section>
     )
   }

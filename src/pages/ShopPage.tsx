@@ -36,9 +36,16 @@ function ShopView({ shop, imported }: { shop: Shop; imported: boolean }) {
 
   const lines = shop.products.filter((p) => (qty[p.id] ?? 0) > 0)
   const total = lines.reduce((s, p) => s + p.price * qty[p.id], 0)
+  // Reads like a message a customer would write: quantity only when more than one, blank lines between parts.
   const message = [
     t('orderGreeting', { shop: name }),
-    ...lines.map((p) => `• ${qty[p.id]} × ${pick(p.nameEn, p.nameAr)} (${aed(p.price)}) = ${aed(p.price * qty[p.id])}`),
+    '',
+    ...lines.map((p) => {
+      const n = qty[p.id]
+      const item = pick(p.nameEn, p.nameAr)
+      return n === 1 ? `• ${item}: ${aed(p.price)}` : `• ${n} × ${item} (${aed(p.price)} ${t('orderEach')}): ${aed(p.price * n)}`
+    }),
+    '',
     `${t('orderTotal')}: ${aed(total)}`,
     t('orderThanks'),
   ].join('\n')

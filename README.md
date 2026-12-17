@@ -22,7 +22,7 @@ Works on any phone browser. No install, no account. Tap **العربية** for A
 
 ## User testing (Milestone 3)
 
-Two real people outside the project tested the live demo on their own phones:
+Two real people outside the project tested the live demo:
 
 1. **Fashion designer** (potential seller, non-technical). Created a home-kitchen shop with guidance and placed an order; it arrived on the seller's WhatsApp with the correct items and total (AED 50). *Worked well:* setting up the mini-shop and getting the QR code. *Could improve:* she created the shop and then ordered from it herself, so it was not clear when she was the seller and when the customer.
 2. **Receptionist** (customer, on her own). Opened a seller's shared shop link and ordered 2 x Sidr honey; the order arrived on the seller's WhatsApp with the correct total (AED 240). *Worked well:* the shop was clear, products easy to see, ordering easy, and it shows which shops are real and which are demo. *Could improve:* with only 2 products the shop looks thin for a real shop.
