@@ -16,4 +16,8 @@ export function waLink(number: string, text?: string): string {
   return `https://wa.me/${number}${text ? `?text=${encodeURIComponent(text)}` : ''}`
 }
 
+/** Demo sellers have placeholder numbers that may belong to real people, so their orders open WhatsApp's
+ *  own "send to..." picker instead (wa.me with no number): visitors can try the order on themselves. */
+export const orderNumber = (s: { demo?: boolean; whatsapp: string }) => (s.demo ? '' : s.whatsapp)
+
 export const aed = (n: number) => `AED ${n.toLocaleString('en-US', { maximumFractionDigits: 2 })}`

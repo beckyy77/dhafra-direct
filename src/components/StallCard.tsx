@@ -4,7 +4,7 @@ import { CATEGORY_LABEL, TOWN_LABEL, useI18n } from '../lib/i18n'
 import { absoluteUrl } from '../lib/router'
 import { shopPath } from '../lib/store'
 import type { Shop } from '../lib/types'
-import { aed, formatUaeMobile, waLink } from '../lib/whatsapp'
+import { aed, formatUaeMobile, orderNumber, waLink } from '../lib/whatsapp'
 
 const W = 1080
 const H = 1560
@@ -76,7 +76,7 @@ export function StallCard({ shop }: { shop: Shop }) {
   const [png, setPng] = useState('')
   const [copied, setCopied] = useState(false)
   const shopUrl = absoluteUrl(shopPath(shop))
-  const qrText = target === 'shop' ? shopUrl : waLink(shop.whatsapp, `Hello ${shop.nameEn || shop.nameAr}, I would like to reorder.`)
+  const qrText = target === 'shop' ? shopUrl : waLink(orderNumber(shop), `Hello ${shop.nameEn || shop.nameAr}, I would like to reorder.`)
 
   useEffect(() => {
     let live = true

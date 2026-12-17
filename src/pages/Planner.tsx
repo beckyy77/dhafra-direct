@@ -4,7 +4,7 @@ import { DAYS, DRIVE_NOTE, GROUP_TIP, SECOND_DAY, type DayTheme, type Group, typ
 import { TOWN_LABEL, useI18n, type TKey } from '../lib/i18n'
 import { useStore } from '../lib/store'
 import type { Shop } from '../lib/types'
-import { aed, waLink } from '../lib/whatsapp'
+import { aed, orderNumber, waLink } from '../lib/whatsapp'
 import { PHOTOS } from '../lib/art'
 import { PLACES, mapsUrl } from '../data/places'
 
@@ -106,7 +106,7 @@ export default function Planner() {
                                   <p className="text-xs text-navy/60">{TOWN_LABEL[h.town][lang]} · {aed(item.price)}</p>
                                   {h.demo && <div className="mt-0.5"><DemoBadge /></div>}
                                 </a>
-                                <a href={waLink(h.whatsapp, msg)} target="_blank" rel="noopener" className="btn-wa shrink-0 px-3 py-2 text-xs">
+                                <a href={waLink(orderNumber(h), msg)} target="_blank" rel="noopener" className="btn-wa shrink-0 px-3 py-2 text-xs">
                                   <WhatsAppIcon /> <span className="hidden min-[380px]:inline">{t('book')}</span>
                                 </a>
                               </li>

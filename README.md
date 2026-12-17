@@ -30,7 +30,7 @@ Two real people outside the project tested the live demo:
 **What changed after testing**
 
 - Roles are now obvious: your own shop shows a "Seller view" note saying orders arrive on your WhatsApp, the Sell form asks for "your own WhatsApp number", and the success screen says the shop is saved on this phone and shared by link or QR.
-- Done after Milestone 3: sellers can list up to 8 products (was 4), the form suggests listing 4 or more with real photos, and it warns before a shop's QR code gets too dense to scan.
+- Done after Milestone 3: sellers can list up to 8 products (was 4), the form suggests listing 4 or more, and it warns before a shop's QR code gets too dense to scan.
 - Next: a shared online directory with seller approval.
 
 ---
@@ -139,7 +139,7 @@ The `dist/` folder is a plain static site (`base: './'`, hash routing), so it al
 
 ## Notes and honesty
 
-- **Simulated sellers, real places.** Seeded seller profiles are a simulation using real Al Dhafra towns and coordinates; any shop created in the Sell tab is live and shareable. The eight seeded businesses carry a **Demo** badge and placeholder WhatsApp numbers (`+971 50 000 01xx`), ready to be replaced by real Al Dhafra sellers.
+- **Simulated sellers, real places.** Seeded seller profiles are a simulation using real Al Dhafra towns and coordinates; any shop created in the Sell tab is live and shareable. The eight seeded businesses carry a **Demo** badge and placeholder WhatsApp numbers (`+971 50 000 01xx`), ready to be replaced by real Al Dhafra sellers. Because a placeholder could belong to a real person, their order buttons open WhatsApp's own "send to" picker, so visitors can try an order on themselves.
 - **Real coordinates.** Every town and planner stop links to Google Maps using coordinates checked against OpenStreetMap:
 
   | Place | Lat, Lng | Place | Lat, Lng |

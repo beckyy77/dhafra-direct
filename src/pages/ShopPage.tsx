@@ -5,7 +5,7 @@ import { useI18n } from '../lib/i18n'
 import { go } from '../lib/router'
 import { decodeShop, deleteShop, getShop, saveShop, toggleFav, useStore } from '../lib/store'
 import type { Shop } from '../lib/types'
-import { aed, formatUaeMobile, waLink } from '../lib/whatsapp'
+import { aed, formatUaeMobile, orderNumber, waLink } from '../lib/whatsapp'
 
 /** Resolve #/shop/<id> or a shared #/s/<data> link. */
 export default function ShopPage({ id, data }: { id?: string; data?: string }) {
@@ -72,9 +72,11 @@ function ShopView({ shop, imported }: { shop: Shop; imported: boolean }) {
               className={`btn ${isFav ? 'bg-terracotta text-white' : 'bg-white/10 text-white ring-1 ring-white/30'}`}>
               {isFav ? '♥' : '♡'} {isFav ? t('favourited') : t('favourite')}
             </button>
-            <a href={waLink(shop.whatsapp)} target="_blank" rel="noopener" className="btn bg-white/10 text-white ring-1 ring-white/30" dir="ltr">
-              <WhatsAppIcon /> {formatUaeMobile(shop.whatsapp)}
-            </a>
+            {!shop.demo && (
+              <a href={waLink(shop.whatsapp)} target="_blank" rel="noopener" className="btn bg-white/10 text-white ring-1 ring-white/30" dir="ltr">
+                <WhatsAppIcon /> {formatUaeMobile(shop.whatsapp)}
+              </a>
+            )}
             <button type="button" onClick={() => setShowCard((v) => !v)} className="btn bg-white/10 text-white ring-1 ring-white/30">▦ {t('stallCard')}</button>
           </div>
         </div>
@@ -91,6 +93,7 @@ function ShopView({ shop, imported }: { shop: Shop; imported: boolean }) {
 
       <section className="mt-6">
         <h2 className="label">{t('pickItems')}</h2>
+        {shop.demo && <p className="mb-3 rounded-xl bg-gold/15 p-3 text-sm text-navy/80">ℹ️ {t('demoOrderNote')}</p>}
         <ul className="grid gap-3 sm:grid-cols-2">
           {shop.products.map((p, i) => (
             <li key={p.id} className="card flex gap-3 p-3">
@@ -123,7 +126,7 @@ function ShopView({ shop, imported }: { shop: Shop; imported: boolean }) {
             <p className="text-xs text-navy/60">{t('total')}</p>
             <p className="text-lg font-extrabold tabular-nums">{aed(total)}</p>
           </div>
-          <a href={lines.length ? waLink(shop.whatsapp, message) : undefined} target="_blank" rel="noopener"
+          <a href={lines.length ? waLink(orderNumber(shop), message) : undefined} target="_blank" rel="noopener"
             aria-disabled={!lines.length} className={`btn-wa px-5 py-3 ${lines.length ? '' : 'pointer-events-none opacity-40'}`}>
             <WhatsAppIcon className="h-5 w-5" /> {t('orderWa')}
           </a>

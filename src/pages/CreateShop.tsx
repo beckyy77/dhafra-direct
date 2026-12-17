@@ -19,7 +19,7 @@ const EXAMPLE = {
   storyAr: 'مزرعة عائلتنا قرب ليوا تزرع التمور منذ 40 عامًا. تذوقها في بسطتنا، ثم اطلب في أي وقت.',
   whatsapp: '050 123 4567',
   products: [
-    { nameEn: 'Fresh ruttab dates, 1 kg', nameAr: 'رطب طازج، 1 كغ', price: '40' },
+    { nameEn: 'Fresh rutab dates, 1 kg', nameAr: 'رطب طازج، 1 كغ', price: '40' },
     { nameEn: 'Sidr honey, 250 g', nameAr: 'عسل سدر، 250 غ', price: '110' },
   ],
 }
