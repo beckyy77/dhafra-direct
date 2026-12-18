@@ -19,7 +19,7 @@ function fitText(ctx: CanvasRenderingContext2D, text: string, y: number, size: n
   ctx.fillText(text, W / 2, y)
 }
 
-async function drawCard(shop: Shop, qrText: string): Promise<string> {
+async function drawCard(shop: Shop, qrText: string, target: 'shop' | 'wa'): Promise<string> {
   const latin = '"Inter", system-ui, sans-serif'
   const arabic = '"Noto Kufi Arabic", system-ui, sans-serif'
   await Promise.all([document.fonts.load(`800 64px Inter`), document.fonts.load(`700 48px "Noto Kufi Arabic"`, 'ع')]).catch(() => {})
@@ -52,11 +52,13 @@ async function drawCard(shop: Shop, qrText: string): Promise<string> {
   ctx.shadowColor = 'transparent'
   ctx.drawImage(qr, tx + 40, ty + 40, 560, 560)
 
-  fitText(ctx, 'Scan to reorder on WhatsApp', 1210, 52, 800, latin, '#0F224A')
-  fitText(ctx, 'امسح للطلب مجددًا عبر واتساب', 1282, 42, 700, arabic, '#C8643B', W - 140, true)
+  // Say what the scan actually opens: the shop page, or a WhatsApp chat with the seller.
+  fitText(ctx, target === 'shop' ? 'Scan to see our shop & order on WhatsApp' : 'Scan to reorder on WhatsApp', 1210, 52, 800, latin, '#0F224A')
+  fitText(ctx, target === 'shop' ? 'امسح لترى متجرنا وتطلب عبر واتساب' : 'امسح للطلب مجددًا عبر واتساب', 1282, 42, 700, arabic, '#C8643B', W - 140, true)
 
   // WhatsApp pill
-  const num = formatUaeMobile(shop.whatsapp)
+  // Demo sellers have placeholder numbers that may belong to real people: never print them.
+  const num = shop.demo ? 'DEMO SHOP' : formatUaeMobile(shop.whatsapp)
   ctx.font = `700 38px ${latin}`
   const pw = ctx.measureText(num).width + 120
   ctx.fillStyle = '#1F9D55'
@@ -76,11 +78,11 @@ export function StallCard({ shop }: { shop: Shop }) {
   const [png, setPng] = useState('')
   const [copied, setCopied] = useState(false)
   const shopUrl = absoluteUrl(shopPath(shop))
-  const qrText = target === 'shop' ? shopUrl : waLink(orderNumber(shop), `Hello ${shop.nameEn || shop.nameAr}, I would like to reorder.`)
+  const qrText = target === 'shop' ? shopUrl : waLink(orderNumber(shop), `Hello ${shop.nameEn || shop.nameAr}, I would like to reorder.\nمرحبًا ${shop.nameAr || shop.nameEn}، أود أن أطلب مجددًا.`)
 
   useEffect(() => {
     let live = true
-    drawCard(shop, qrText).then((u) => live && setPng(u))
+    drawCard(shop, qrText, target).then((u) => live && setPng(u))
     return () => { live = false }
   }, [shop, qrText])
 

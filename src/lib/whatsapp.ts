@@ -1,6 +1,10 @@
+/** Turn Arabic-Indic (٠-٩) and Persian (۰-۹) digits into 0-9: many Arabic phone keyboards type these. */
+export const toLatinDigits = (s: string) =>
+  s.replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x660)).replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x6f0)).replace(/٫/g, '.')
+
 /** Normalise a UAE mobile to wa.me format (9715XXXXXXXX). Returns null if invalid. */
 export function normaliseUaeMobile(input: string): string | null {
-  let d = input.replace(/\D/g, '')
+  let d = toLatinDigits(input).replace(/\D/g, '')
   if (d.startsWith('00')) d = d.slice(2)
   if (d.startsWith('971')) d = d.slice(3)
   if (d.startsWith('0')) d = d.slice(1)

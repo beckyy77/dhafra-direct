@@ -29,7 +29,7 @@ export function TownMapLink({ town, className = '' }: { town: Town; className?: 
   const { t, pick } = useI18n()
   const place = PLACES[TOWN_PLACE[town]]
   return (
-    <a href={mapsUrl(place)} target="_blank" rel="noopener" className={`inline-flex items-center gap-1 text-xs font-semibold hover:underline ${className.includes('text-') ? className : `text-terracotta ${className}`}`}
+    <a href={mapsUrl(place)} target="_blank" rel="noopener" className={`inline-flex items-center gap-1 py-1.5 text-xs font-semibold hover:underline ${className.includes('text-') ? className : `text-terracotta ${className}`}`}
       aria-label={`${t('openMaps')}: ${pick(place.en, place.ar)}`}>
       📍 {t('openMaps')}
     </a>

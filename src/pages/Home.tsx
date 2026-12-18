@@ -1,5 +1,5 @@
 import { useI18n } from '../lib/i18n'
-import { useStore } from '../lib/store'
+import { shopPath, useStore } from '../lib/store'
 import { CategoryTag, DemoPill, productImage } from '../components/ui'
 
 export default function Home() {
@@ -49,7 +49,7 @@ export default function Home() {
         <ul className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {shops.slice(0, 8).map((s) => (
             <li key={s.id}>
-              <a href={`#/shop/${s.id}`} className="card block h-full overflow-hidden transition hover:ring-gold">
+              <a href={`#${shopPath(s)}`} className="card block h-full overflow-hidden transition hover:ring-gold">
                 <div className="relative">
                   <img src={productImage(s, s.products[0], 0)} alt="" loading="lazy" className="aspect-[4/3] w-full bg-sand-100 object-cover" />
                   {s.demo && <DemoPill />}

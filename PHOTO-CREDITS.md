@@ -9,7 +9,7 @@ They come from Wikimedia Commons under the licences below. Changes made: cropped
 | `dates-bowl.jpg` | [Bowl of Dates.jpg](https://commons.wikimedia.org/wiki/File:Bowl_of_Dates.jpg) | Lebron jay | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | `dates-stuffed.jpg` | [Stuffed Dates with Nuts.jpg](https://commons.wikimedia.org/wiki/File:Stuffed_Dates_with_Nuts.jpg) | Mervat Salman | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | `dates-liwa-festival.jpg` | [Liwa dates festival 2017.jpg](https://commons.wikimedia.org/wiki/File:Liwa_dates_festival_2017.jpg) | ShiluGeo1PU | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
-| `honey-jars.jpg` | [Honey jars.jpg](https://commons.wikimedia.org/wiki/File:Honey_jars.jpg) | Deerpeter | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `honey-spoon.jpg` | [Honey spoon.jpg](https://commons.wikimedia.org/wiki/File:Honey_spoon.jpg) | Fæ | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 | `honey-comb.jpg` | [Honey comb.jpg](https://commons.wikimedia.org/wiki/File:Honey_comb.jpg) | Merdal at Turkish Wikipedia | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | `honey-dripping.jpg` | [Fresh honeycomb dripping honey India.jpg](https://commons.wikimedia.org/wiki/File:Fresh_honeycomb_dripping_honey_India.jpg) | Vraj Acharya | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | `kitchen-luqaimat.jpg` | [Loukoumades.jpg](https://commons.wikimedia.org/wiki/File:Loukoumades.jpg) | Flickr.com user "avlxyz" | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) |

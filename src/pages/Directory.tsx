@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { CategoryTag, Chip, DemoPill, Section, TownMapLink, productImage } from '../components/ui'
 import { CATEGORY_LABEL, TOWN_LABEL, useI18n } from '../lib/i18n'
-import { toggleFav, useStore } from '../lib/store'
+import { shopPath, toggleFav, useStore } from '../lib/store'
 import { CATEGORIES, TOWNS, type Category, type Town } from '../lib/types'
 import { aed } from '../lib/whatsapp'
 
@@ -55,7 +55,7 @@ export default function Directory() {
             const min = Math.min(...s.products.map((p) => p.price))
             return (
               <li key={s.id} className="card relative flex flex-col overflow-hidden">
-                <a href={`#/shop/${s.id}`} className="block flex-1">
+                <a href={`#${shopPath(s)}`} className="block flex-1">
                   <div className="relative">
                     <img src={productImage(s, s.products[0], 0)} alt="" loading="lazy" className="aspect-[16/9] w-full bg-sand-100 object-cover" />
                     {s.demo && <DemoPill />}

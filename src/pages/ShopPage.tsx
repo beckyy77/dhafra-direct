@@ -53,7 +53,7 @@ function ShopView({ shop, imported }: { shop: Shop; imported: boolean }) {
 
   return (
     <div className="mx-auto max-w-5xl px-4 pb-32 pt-4 sm:pb-12">
-      <a href="#/directory" className="text-sm font-semibold text-navy/60 hover:text-terracotta"><span className="inline-block rtl:-scale-x-100" aria-hidden>←</span> {t('backToDirectory')}</a>
+      <a href="#/directory" className="inline-block py-2 text-sm font-semibold text-navy/60 hover:text-terracotta"><span className="inline-block rtl:-scale-x-100" aria-hidden>←</span> {t('backToDirectory')}</a>
       {imported && <p className="mt-3 rounded-xl bg-palm/10 p-3 text-sm font-medium text-palm">{t('sharedImported')}</p>}
       {isMine && <p className="mt-3 rounded-xl bg-gold/15 p-3 text-sm font-medium text-navy">{t('sellerView')} <bdi dir="ltr" className="whitespace-nowrap font-bold">{formatUaeMobile(shop.whatsapp)}</bdi></p>}
 
@@ -87,7 +87,7 @@ function ShopView({ shop, imported }: { shop: Shop; imported: boolean }) {
       {story && (
         <section className="mt-6">
           <h2 className="label">{t('aboutSeller')}</h2>
-          <p className="text-navy/80">{story}</p>
+          <p dir="auto" className="text-navy/80">{story}</p>
         </section>
       )}
 
@@ -99,7 +99,7 @@ function ShopView({ shop, imported }: { shop: Shop; imported: boolean }) {
             <li key={p.id} className="card flex gap-3 p-3">
               <img src={productImage(shop, p, i)} alt="" className="h-24 w-24 shrink-0 rounded-xl object-cover" />
               <div className="flex min-w-0 flex-1 flex-col">
-                <h3 className="font-semibold leading-snug">{pick(p.nameEn, p.nameAr)}</h3>
+                <h3 dir="auto" className="font-semibold leading-snug">{pick(p.nameEn, p.nameAr)}</h3>
                 <p className="text-sm font-bold text-terracotta">{aed(p.price)}</p>
                 <div className="mt-auto flex items-center gap-2 pt-2" aria-label={t('qty')}>
                   <button type="button" onClick={() => step(p.id, -1)} className="grid h-9 w-9 place-items-center rounded-lg bg-sand-100 text-lg font-bold ring-1 ring-sand-200" aria-label="−">−</button>
@@ -113,14 +113,14 @@ function ShopView({ shop, imported }: { shop: Shop; imported: boolean }) {
       </section>
 
       {isMine && (
-        <button type="button" className="mt-8 text-xs font-semibold text-navy/40 hover:text-terracotta"
+        <button type="button" className="mt-8 py-2 text-xs font-semibold text-navy/40 hover:text-terracotta"
           onClick={() => { if (window.confirm(t('confirmDelete'))) { deleteShop(shop.id); go('/directory') } }}>
           {t('deleteShop')}
         </button>
       )}
 
       {/* sticky order bar */}
-      <div className="fixed inset-x-0 bottom-16 z-20 px-4 sm:static sm:mt-6 sm:px-0">
+      <div data-order-bar className="fixed inset-x-0 bottom-16 z-20 px-4 sm:static sm:mt-6 sm:px-0">
         <div className="card mx-auto flex max-w-5xl items-center gap-3 p-3">
           <div className="min-w-0 flex-1">
             <p className="text-xs text-navy/60">{t('total')}</p>

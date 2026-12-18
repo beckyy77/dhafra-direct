@@ -18,7 +18,7 @@ export const SEED_SHOPS: Shop[] = [
     nameEn: 'Sidr Valley Honey', nameAr: 'عسل وادي السدر', whatsapp: '971500000102',
     storyEn: 'A Ghayathi family beekeeping among sidr and samar trees. Raw honey, never heated.',
     storyAr: 'عائلة من غياثي تربي النحل بين أشجار السدر والسمر. عسل خام لم يُسخَّن أبدًا.',
-    products: [p('a', 'Sidr honey, 250 g', 'عسل سدر، 250 غ', 120, 'honey-jars'), p('b', 'Samar honey, 500 g', 'عسل سمر، 500 غ', 150, 'honey-dripping'), p('c', 'Honeycomb piece', 'قطعة شمع العسل', 90, 'honey-comb')],
+    products: [p('a', 'Sidr honey, 250 g', 'عسل سدر، 250 غ', 120, 'honey-spoon'), p('b', 'Samar honey, 500 g', 'عسل سمر، 500 غ', 150, 'honey-dripping'), p('c', 'Honeycomb piece', 'قطعة شمع العسل', 90, 'honey-comb')],
   },
   {
     id: 'demo-umm-saeed-kitchen', demo: true, createdAt: 0, category: 'kitchen', town: 'madinat-zayed',

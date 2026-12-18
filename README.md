@@ -31,7 +31,7 @@ Two real people outside the project tested the live demo:
 
 - Roles are now obvious: your own shop shows a "Seller view" note saying orders arrive on your WhatsApp, the Sell form asks for "your own WhatsApp number", and the success screen says the shop is saved on this phone and shared by link or QR.
 - Done after Milestone 3: sellers can list up to 8 products (was 4), the form suggests listing 4 or more, and it warns before a shop's QR code gets too dense to scan.
-- Next: a shared online directory with seller approval.
+- Before the final submission, an outside review of the live app found bugs that are now fixed: phone numbers and prices typed with an Arabic keyboard (٠٥٠ …, ٤٠) are now accepted; every shop link in the app is the shareable one, so a link copied from the address bar works on any phone; demo shops no longer send orders to, or print, placeholder numbers; shop links show a preview in WhatsApp; and a few phone tap targets got bigger.
 
 ---
 
@@ -86,7 +86,7 @@ Three connected tools in one app, with no backend, no accounts and no fees:
 1. **Sell** tab → tap **Fill with an example** → **Create my mini-shop & QR**. The shop and its stall card appear immediately. Download the PNG.
 2. Scan the QR with any phone: the shop opens with all its products, even on a phone that has never used the app.
 3. **Directory** → the new shop is listed first, without a Demo badge, next to the simulated sellers. Filter by **Liwa**, search "honey", save a favourite.
-4. Open a shop, add items, tap **Order via WhatsApp**: WhatsApp opens with the order and AED total.
+4. Open a shop, add items, tap **Order via WhatsApp**: WhatsApp opens with the order and AED total. On a demo shop, WhatsApp asks who to send it to, so you can send the test order to yourself.
 5. **Plan** → 2-Day Weekend, Desert & Stargazing, Family. Each stop shows local hosts, including the shop you just created, with a **Book** button, and an **Open in Google Maps** link for the real location.
 6. **Impact** → move the sliders to estimate the value kept in Al Dhafra.
 7. Tap **العربية** in the header: the whole app switches to Arabic with a right-to-left layout.
@@ -136,6 +136,14 @@ npm run deploy     # builds, then publishes dist/ to the gh-pages branch
 ```
 
 The `dist/` folder is a plain static site (`base: './'`, hash routing), so it also works on Netlify or Vercel (build command `npm run build`, output directory `dist`).
+
+## Limits and next steps
+
+- **Each shop lives in its link and on the seller's phone.** There is no server, no account and nothing personal stored centrally. The printed stall card is the backup: opening its link on a new phone brings the shop back.
+- **No editing yet.** Changing a price means making the shop again, which gives a new link and QR card.
+- **The Directory lists only the demo sellers and the shops you have made or opened** on that phone.
+- **Seller photos stay on the seller's phone**; customers see a built-in sample photo.
+- **Next:** a shared online directory with seller approval, an "Edit my shop" button, and short links on a dedicated domain so printed cards never depend on a GitHub address.
 
 ## Notes and honesty
 

@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { InstallPrompt } from '../components/InstallPrompt'
 import { StallCard } from '../components/StallCard'
 import { Section } from '../components/ui'
@@ -7,7 +7,7 @@ import { CATEGORY_LABEL, TOWN_LABEL, useI18n } from '../lib/i18n'
 import { absoluteUrl } from '../lib/router'
 import { newId, saveShop, shopPath } from '../lib/store'
 import { CATEGORIES, TOWNS, type Category, type Shop, type Town, MAX_PRODUCTS } from '../lib/types'
-import { normaliseUaeMobile } from '../lib/whatsapp'
+import { normaliseUaeMobile, toLatinDigits } from '../lib/whatsapp'
 
 interface Draft { nameEn: string; nameAr: string; price: string; image?: string }
 const QR_SAFE_LENGTH = 900
@@ -36,6 +36,8 @@ export default function CreateShop() {
   const [products, setProducts] = useState<Draft[]>([emptyProduct()])
   const [error, setError] = useState('')
   const [created, setCreated] = useState<Shop | null>(null)
+  // An old error should not stay on screen once the seller edits the form.
+  useEffect(() => setError(''), [nameEn, nameAr, whatsapp, products])
 
   const setProduct = (i: number, patch: Partial<Draft>) => setProducts((ps) => ps.map((p, k) => (k === i ? { ...p, ...patch } : p)))
 
@@ -71,7 +73,7 @@ export default function CreateShop() {
       <Section title={`🎉 ${t('createdTitle')}`} intro={t('createdBody')}>
         <StallCard shop={created} />
         <div className="mt-6 flex flex-wrap gap-2">
-          <a href={`#/shop/${created.id}`} className="btn-gold">{t('viewShop')} <span className="inline-block rtl:-scale-x-100" aria-hidden>→</span></a>
+          <a href={`#${shopPath(created)}`} className="btn-gold">{t('viewShop')} <span className="inline-block rtl:-scale-x-100" aria-hidden>→</span></a>
           <a href="#/directory" className="btn-ghost">{t('navDirectory')}</a>
         </div>
         <InstallPrompt />
@@ -83,7 +85,7 @@ export default function CreateShop() {
     <Section title={t('createTitle')} intro={t('createIntro')}>
       <form onSubmit={submit} className="card space-y-5 p-5 sm:p-7" noValidate>
         <div className="flex justify-end">
-          <button type="button" onClick={fillExample} className="text-sm font-semibold text-terracotta underline-offset-4 hover:underline">✨ {t('fillExample')}</button>
+          <button type="button" onClick={fillExample} className="py-2 text-sm font-semibold text-terracotta underline-offset-4 hover:underline">✨ {t('fillExample')}</button>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <label><span className="label">{t('fNameEn')}</span><input className="input" dir="ltr" value={nameEn} onChange={(e) => setNameEn(e.target.value)} placeholder="Al Jiwa Farm" /></label>
@@ -128,9 +130,9 @@ export default function CreateShop() {
                 <div className="grid content-start gap-2 sm:grid-cols-[1fr_1fr_110px]">
                   <input className="input" dir="ltr" aria-label={t('fProductEn')} placeholder={t('fProductEn')} value={p.nameEn} onChange={(e) => setProduct(i, { nameEn: e.target.value })} />
                   <input className="input" dir="rtl" lang="ar" aria-label={t('fProductAr')} placeholder={t('fProductAr')} value={p.nameAr} onChange={(e) => setProduct(i, { nameAr: e.target.value })} />
-                  <input className="input" dir="ltr" inputMode="decimal" aria-label={t('fPrice')} placeholder={t('fPrice')} value={p.price} onChange={(e) => setProduct(i, { price: e.target.value.replace(/[^\d.]/g, '') })} />
+                  <input className="input" dir="ltr" inputMode="decimal" aria-label={t('fPrice')} placeholder={t('fPrice')} value={p.price} onChange={(e) => setProduct(i, { price: toLatinDigits(e.target.value).replace(/[^\d.]/g, '') })} />
                   {products.length > 1 && (
-                    <button type="button" onClick={() => setProducts((ps) => ps.filter((_, k) => k !== i))} className="justify-self-start text-xs font-semibold text-navy/50 hover:text-terracotta">✕ {t('removeProduct')}</button>
+                    <button type="button" onClick={() => setProducts((ps) => ps.filter((_, k) => k !== i))} className="justify-self-start py-2 text-xs font-semibold text-navy/50 hover:text-terracotta">✕ {t('removeProduct')}</button>
                   )}
                 </div>
               </div>

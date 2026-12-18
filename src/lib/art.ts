@@ -11,7 +11,7 @@ export const PHOTOS: Record<string, string> = Object.fromEntries(
 // so a newly created shop never looks like a copy of the demo shop beside it.
 const POOL: Record<Category, string[]> = {
   dates: ['dates-bowl', 'dates-stuffed', 'dates-liwa-festival', 'dates-khalas'],
-  honey: ['honey-dripping', 'honey-comb', 'honey-jars', 'spice-souq'],
+  honey: ['honey-dripping', 'honey-comb', 'honey-spoon', 'spice-souq'],
   kitchen: ['kitchen-machboos', 'kitchen-balaleet', 'kitchen-karak', 'kitchen-luqaimat'],
   crafts: ['crafts-sadu-majlis', 'crafts-woven-basket', 'crafts-palm-basket', 'crafts-sadu-textile'],
   guides: ['desert-moreeb', 'desert-stars', 'desert-liwa-sunset', 'coast-mangrove-kayak'],
@@ -19,7 +19,7 @@ const POOL: Record<Category, string[]> = {
 
 // A product name can say more than the shop category ("Sidr honey" sold by a date farm).
 const KEYWORDS: [RegExp, string[]][] = [
-  [/honey|comb|sidr|samar|عسل|سدر|سمر/i, ['honey-dripping', 'honey-comb', 'honey-jars']],
+  [/honey|comb|sidr|samar|عسل|سدر|سمر/i, ['honey-dripping', 'honey-comb', 'honey-spoon']],
   [/spice|bezar|loomi|lime|بهار|بزار|لومي/i, ['spice-loomi', 'spice-dried-lime', 'spice-souq']],
   [/karak|tea|coffee|gahwa|كرك|شاي|قهوة/i, ['kitchen-karak']],
   [/luqaim|لقيمات/i, ['kitchen-luqaimat']],

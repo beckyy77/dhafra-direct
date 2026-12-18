@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Chip, DemoBadge, Section, WhatsAppIcon, productImage } from '../components/ui'
 import { DAYS, DRIVE_NOTE, GROUP_TIP, SECOND_DAY, type DayTheme, type Group, type Stop, type Vibe } from '../data/planner'
 import { TOWN_LABEL, useI18n, type TKey } from '../lib/i18n'
-import { useStore } from '../lib/store'
+import { shopPath, useStore } from '../lib/store'
 import type { Shop } from '../lib/types'
 import { aed, orderNumber, waLink } from '../lib/whatsapp'
 import { PHOTOS } from '../lib/art'
@@ -101,7 +101,7 @@ export default function Planner() {
                             return (
                               <li key={h.id} className="flex items-center gap-3 rounded-xl bg-sand-50 p-2 ring-1 ring-sand-200">
                                 <img src={productImage(h, item, 0)} alt="" className="h-12 w-12 shrink-0 rounded-lg object-cover" />
-                                <a href={`#/shop/${h.id}`} className="min-w-0 flex-1">
+                                <a href={`#${shopPath(h)}`} className="min-w-0 flex-1">
                                   <p className="line-clamp-2 text-sm font-semibold leading-snug">{pick(h.nameEn, h.nameAr)}</p>
                                   <p className="text-xs text-navy/60">{TOWN_LABEL[h.town][lang]} · {aed(item.price)}</p>
                                   {h.demo && <div className="mt-0.5"><DemoBadge /></div>}
