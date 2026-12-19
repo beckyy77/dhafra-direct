@@ -49,7 +49,7 @@ Two real people outside the project tested the live demo:
 
 ## The problem
 
-Every year hundreds of thousands of visitors come to Al Dhafra, especially for the Liwa Festival. They buy dates, honey, food and crafts, book desert experiences, and then they leave. Most of the economic value leaves with them: the seller has no way to reach them again, and the visitor has no easy way to order again or to come back outside festival weeks.
+Every year hundreds of thousands of visitors come to Al Dhafra: the Liwa International Festival 2026 alone welcomed more than 700,000 visitors ([WAM](https://www.wam.ae/en/article/bywhjcw-liwa-international-festival-2026-welcomes-over)), and the Liwa Date Festival 2024 welcomed 116,513 ([WAM via Aletihad](https://en.aletihad.ae/news/uae/4503658/20th-liwa-date-festival-welcomes-116-513-visitors)). They buy dates, honey, food and crafts, book desert experiences, and then they leave. Most of the economic value leaves with them: the seller has no way to reach them again, and the visitor has no easy way to order again or to come back outside festival weeks.
 
 ## The solution
 
@@ -75,6 +75,19 @@ Three connected tools in one app, with no backend, no accounts and no fees:
 2. They scan the QR on the stall card. The seller's mini-shop is now on their phone.
 3. Back home, they reorder on WhatsApp, and the message already has the items and AED total.
 4. The weekend planner invites them back off-season, straight to local hosts.
+
+### Why not WhatsApp Business or Instagram?
+
+- **Nothing new to set up.** A seller needs only the WhatsApp they already use: no business account, no catalogue to manage, no Instagram page to keep posting on.
+- **A printed, bilingual stall card.** The QR on the card holds the whole shop (English and Arabic names, products and AED prices), so a visitor who scans it at a festival stall keeps the shop on their phone and can reorder months later.
+- **Orders arrive ready to answer.** The WhatsApp message already lists the items, quantities and AED total, so the seller just confirms.
+- **It brings visitors back to the region, not just to one seller.** One Al Dhafra directory and an off-season weekend planner connect local sellers and young guides to visitors outside festival weeks. WhatsApp Business and Instagram work one business at a time.
+
+### Who runs it, what it costs, who benefits
+
+- **Who runs it:** today it is a free static website on GitHub Pages that needs no one to run it day to day. Because it is open source (MIT), a community group, the municipality or a festival organiser could adopt it and print stall cards for local sellers.
+- **What it costs:** nothing to run today: no server, no database, no fees for sellers or customers. The only future costs are a short domain of its own (a small yearly fee) and, later, a small shared directory server.
+- **Who benefits:** farm families, home kitchens, craft makers and young guides get direct, commission-free orders all year; visitors can reorder and plan return trips; and the Al Dhafra towns keep more of the money visitors spend.
 
 ---
 
