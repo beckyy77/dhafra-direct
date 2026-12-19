@@ -10,6 +10,10 @@ Built for the **Tatweer Hackathon, Edition 2, Al Dhafra (Abu Dhabi), Track 2: Co
 
 Works on any phone browser. No install, no account. Tap **العربية** for Arabic.
 
+### 🎬 Demo video (68 s): **https://beckyy77.github.io/dhafra-direct/demo.webm**
+
+A screen recording of the live app on a phone-sized screen: a seller creates a shop and QR card, a customer orders, then the directory, planner and Arabic. WhatsApp cannot run in the recording browser, so the order step shows the exact message the order link opens in WhatsApp.
+
 > **About the demo data:** Seeded seller profiles are a simulation using real Al Dhafra towns and coordinates; any shop created in the Sell tab is live and shareable.
 
 ## Test it in 60 seconds
@@ -30,8 +34,16 @@ Two real people outside the project tested the live demo:
 **What changed after testing**
 
 - Roles are now obvious: your own shop shows a "Seller view" note saying orders arrive on your WhatsApp, the Sell form asks for "your own WhatsApp number", and the success screen says the shop is saved on this phone and shared by link or QR.
-- Done after Milestone 3: sellers can list up to 8 products (was 4), the form suggests listing 4 or more, and it warns before a shop's QR code gets too dense to scan.
-- Before the final submission, an outside review of the live app found bugs that are now fixed: phone numbers and prices typed with an Arabic keyboard (٠٥٠ …, ٤٠) are now accepted; every shop link in the app is the shareable one, so a link copied from the address bar works on any phone; demo shops no longer send orders to, or print, placeholder numbers; shop links show a preview in WhatsApp; and a few phone tap targets got bigger.
+
+## Changes since Milestone 3
+
+- **More products:** sellers can list up to 8 products (was 4), the form suggests listing 4 or more, and it warns before a shop's QR code gets too dense to scan. This answers tester 2, who said a 2-product shop looked thin.
+- **Clearer WhatsApp orders:** each line shows quantity, price each and line total, then the AED total.
+- **Add to Home Screen:** after creating a shop, sellers can install Dhafra Direct like an app (Android button, iPhone steps).
+- **Demo shops are safe to try:** they no longer send orders to, or print, placeholder numbers; WhatsApp asks who to send to, so visitors can try an order on themselves.
+- **Fixes from an outside review of the live app:** phone numbers and prices typed with an Arabic keyboard (٠٥٠ …, ٤٠) are accepted; every shop link in the app is the shareable one, so a link copied from the address bar works on any phone; shop links show a preview in WhatsApp; a few phone tap targets got bigger; and one product photo was replaced.
+- **Honest limits:** a new "Limits and next steps" section below.
+- **Demo video** linked at the top of this README.
 
 ---
 
